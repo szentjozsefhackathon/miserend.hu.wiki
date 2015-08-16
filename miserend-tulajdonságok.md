@@ -1,3 +1,5 @@
+A szentmise tulajdonságának rövidítése esetleg egy periódus megjelölésével. Több érték esetén vesszővel elválasztva. Például: _ifi,ige3_ = mindig ifjúsági/egyetemista mise, de a hónap harmadik hetében csak igeliturgia.
+
 ####Lehetséges tulajdonságok:
 * g = gitáros
 * cs = csendes
@@ -5,12 +7,17 @@
 * d = diák
 * ifi = egyetemista/ifjúsági
 * ige = igeliturgia
+* szent = szentségimádás
+* utr = utrenye
+* vecs = vecsernye
 * gor = görögkatolikus (római rítusú templomban)
 * rom = római katolikus (görögkatolikus rítusú templomban)
 * regi = régi rítusú
 
+_Ha nincs megadva ezzel ellenkező tulajdonság, akkor a római katolikus misézőhely eseménye „római katolikus szentmise”, míg egy görögkatolikus hely alapérelmezett eseménye „görögkatolikus isteni liturgia”._
+
 ####Lehetséges nyelvek:
-* h, hu vagy üres = magyar
+* hu vagy üres = magyar (előfordulhat még, de nem támogatott: „h”)
 * en = angol
 * de = német
 * it = olasz
@@ -32,3 +39,5 @@ További nyelvek esetén az internetes 2 betűs végződés az irányadó!
 * pt = páratlan héten
 
 Ha maga a mise periódusa meg van advan, akkor nem szükséges itt is megadni a periódust
+
+**Lásd: http://miserend.hu/sugo.php?id=47**
