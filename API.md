@@ -1,42 +1,76 @@
-A mobilalkalmazások az API-n keresztül kommunikálnak a miserend.hu adatbázissal. Az API-n keresztül lehetséges:
-* a templomok és misék adatbázisának lekérdezése:  http://miserend.hu/miserend.sqlite3/v4 
-* észrevételek beküldése:
+Az aktuális API verzió az **API v4**. Az API v3 még támogatott, de kevesebb/pontatlanabb adatokat tartalmaz a misékről. A már nem támogatott API verziók mindenre a „2” szöveges értékkel tér vissza.
 
-**Kérünk minden használó vegye fel velünk a kapcsolatot!**
+**Kérünk minden API használót, hgy vegye fel velünk a kapcsolatot!**
 
-##API v.5 (tervezés alatt)
-- periódus helyett kilenc mezőt csinálunk a 0,1,2,3,4,5,ps,pt,-1-nek és mindegyikben 0/1 jelzi
+##Adatbázis frissítettsége (v3+)
+Egyet ad vissza, ha adott dátum óta nem volt változás a miserendek és templomok között. (A képek közötti változást nem vizsgálja.) Egyébként nullát.
 
-##API v.4 (fejlesztés alatt)
-- Bekerült újabb pár "milyen" opció: utrenye és vecsernye (görögkatolikus zsolozsma) http://miserend.hu/sugo.php?id=47
-- Viszont takarítottam is az adatbázist, hogy a "milyen" és "nyelv" mezők normálisabbak legyenek és kevesebb felesleges legyen benne. (Még van.) 
-(Részletes misekeresésnél fontos trükkök vannak. Pl, hogy magyarországi templom esetén a mise alapértelmezett nyelve a magyar. Görög katolikus templom esetén a liturgia típusa alapértelmezetten "görögkatolikus szent liturgia", míg római katolikus templom esetén az alapértelmezett a "szentmise". Ha ettől eltérünk, akkor jelölgetjük a milyenek között, hogy "rom" vagy "gor", stb.)
+Elérhető:  http://miserend.hu/api/v3/updated/2015-01-16   
 
-- Még lehet gyorsan kívánni a v4 kapcsán.
-- Én azt még azt tenném be, ha nem késő, hogy a misek.periodus is lehessen vesszővel elválasztott több érték. Szóval pl: "1,2,4" = 3. hét kivételével minden héten. Stb. (v5-be talán bevezetem a tagadás lehetőségét: "!3" = a harmadik hét kivételével)
- http://miserend.hu/api/v4/updated/2015-01-16 egyet ad vissza, ha van változás
-##API v.3
- http://miserend.hu/api/v3/updated/2015-01-16 egyet ad vissza ha van változás
-http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3
+##Adatbázis
+SQLite formátumban a templomok, misék és képek. Naponta frissül.
 
-Az android a http://terkep.miserend.hu/jelentes.php -en keresztül kommunikál. Ennek küld JSON formátumban visszajelzést. Ilyen változók vannak: 
-v = verzió, tid = templom id, text = üzenet, timestamp, email (opcionális, de én szeretem, hogy tudjunk neki válaszolni), pid = 0: rossz pozíció, 1: hibás mise adatok, 2: egyéb /ill. előbbiek részletezve
-A válasz szintén JSON: error: 0|1, és 1 esetén "text"-ben megy az üzenet.
-Elérhetőségnek ezt átraknám a miserend.hu/api/v{n}/report oldalra, hogy egységes legyen.
+Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3   
+(Léteznek még többé-kevésbé működő más url-ek is.)   
 
-Azt hiszem a v3 még nem volt használatban. Eddig annyi az extrája,
-hogy van egy "gorog" mező, hogy ő görög templom-e, és a miséknél
-átmegy egy "megjegyzés" mező. Azért ellenőrizd.
+#### misék: „misek”
+* „mid”	(_integer not null_): mise azonosító
+* „tid”	(_integer_): a templom azonosítója (mint az url-ben)
+* ~~„telnyar” (_varchar(1)_) (≤v3): **t** (téli miserend) / **ny** (nyári miserend)~~
+* „periodus” (_varchar(4)_) (v4+): a mise periódusa/ismétlődése, **NULL** ha mindig van, részletekért lásd: [[miserend-tulajdonságok]]
+* „idoszak” (_varchar(255)_) (v4+): az időszak megnevezése szöveggel kiírva, az azonos nevű időszakok egy kupacba tartoznak. pl.: _téli miserend_ vagy _ádventi időszak_
+* „suly” (_int_) (v4+): az „időszak” súlya. Ha két időszak (részben) átfedi egymást, akkor a nehezebb súlyú időszak miséi érvényesek csak.
+* „datumtol” (_int_) (v4+): az „időszak” első napjának dátuma **(H)HNN** formátumban. (Rendszeresen frissítendő, mert a legközelebbi határt jelöli, ami évenként változhat.)
+* „datumig” (_int_) (v4+): az „időszak” utolsó napjának dátuma **(H)HNN** formátumban. (Rendszeresen frissítendő, mert a legközelebbi határt jelöli, ami évenként változhat.)
+* „nap” (_integer_): **1-7** (hétfő - vasárnap)
+* „ido” (_time_): pl.: _08:30:00_
+* „nyelv” (_varchar(3)_): a nyelv rövidítése és periódusa, több érték esetén esetén vesszőkkel elválasztva. lásd még: [[miserend-tulajdonságok]]
+* „milyen” (_varchar(10)_): minden nem nyelvi tulajdonság és periódusa, több érték esetén esetén vesszőkkel elválasztva. (A lehetséges értékek teljes listája API verziónként eltér.) lásd még: [[miserend-tulajdonságok]]
+* „megjegyzés” (_varchar(255)_) (v3+): szöveges megjegyzés a misével kapcsolatban, pl. olyan tulajdonságok/periódusok, amik a „milyen” mezőben nem megadhatóak
 
-Az viszont már a mostaniba kéne, hogy tudjon mit kezden, ha a v3 többé
-nem lesz értelmezhető (mondjuk 0-t ad vissza).  Mert most majd
-letöltik a v3-as appot és nyomkodják a v3-as db frissítést az appból.
-Aztán ha ő nem frissíti az appot évekig, akkog előbb-utóbb eljön az
-idő, amikor már a v3 api-t nem tudom fenntartani, mert annyira őreg és
-régi. Kelleni fog, hogy a mostani app szóljon neki, hogy a v3 elavult,
-frissítsen appot.
-Ha a v3 elavult lesz, akkor annyi, hogy 2- t ad vissza az api, és akkor nem frissül, az nem jó? (0-t ad, ha friss, 1-et ha nem friss)
+#### templomok: „templomok”
+* „tid”	(_integer not null_): a templom azonosítója (mint az url-ben)
+* „nev”	(_varchar(200)_): a templom teljes és hivatalos neve
+* „ismertnev” (_varchar(200)_): alternatív, közhasználatú név
+* „gorog” (_integer null_) (v3+): **1**/**0**/**NULL** 1, ha görögkatolikus misézőhely
+* „orszag” (_varchar(30)_): az ország neve kiírva (bár az eredeti adatbázis kódolva tárolja)
+* „megye” (_varchar(80)_): a megye egyszerű neve kiírva 
+* „varos” (_varchar(80)_): a város neve kiírva. külföld esetén zároljelben másik nyelven pl. _Kolozsvár (Cluja-Napoca)_
+* „cim” (_varchar(255)_): a templom (és nem a plébánia) hivatalos posta címe (ország és város nélkül)
+* „geocim” (_varchar(255)_): a koordináták alapján visszafejtet lehetséges posta cím (leginkább akkor használjuk, ha a „cim” üres)
+* „megkozelites” (_varchar(255)_): a templom megközelíthetősége szövegesen leírva (gyakran üres)
+* „lng” (_float_): a koordináta hosszúsági foka pl. _24.9018_
+* „lat” (_float_): a koordináta szélességi foka pl. _46.5643_
+* „nyariido” (_varchar(10)_): a templomban a nyári idő kezdete az aktuális évben (!), **ÉÉÉÉ-HH-NN**
+* „teliido” (_varchar(10)_): a templomban a téli idő kezdete az aktuális évben (!), **ÉÉÉÉ-HH-NN**
+* „kep” (_varchar(255)_): a templomhoz elérhető első/fő kép teljes url-je, pl.: _http://miserend.hu/kepek/templomok/3761/templom2.jpg_
 
-##API v.2
+#### képek: „kep” (v2+)
+* „kid” (_integer not null_): a kép egyedi azonosítója
+* „tid”	(_integer_): a templom azonosítója (mint az url-ben)
+* „kep” (_varchar(255)_): a kép teljes url-je
 
-##API v.1
+##Visszajelzés / jelentés
+Fontos, hogy a felhasználók tudják jelezni, ha valami hibát találnak a miserendben vagy a templom adataiban.
+JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
+
+Elérhető: http://miserend.hu/api/v3/report   
+(Léteznek még más, többé-kevésbé működő url-ek is. pl.: [itt](http://terkep.miserend.hu/jelentes.php) )
+
+####Küldés:
+* „v”: API verzió szám (pl. _2_)
+* „tid”: a templom azonosítója (mint az url-ben)
+* „text”: szöveges üzenet (kötelező, de lehet üres)
+* „timestamp”: a beküldés időpontja
+* „email” (opcionális): a beküldő email címe, hogy tudjunk neki válaszolni
+* „pid”: visszajelzés típus:  
+    * **0**: rossz pozíció
+    * **1**: hibás mise adatok
+    * **2**: egyéb / ill. előbbiek részletezve
+
+####Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „text” (opcionális): „error:0” esetén a hiba szöveges leírása
+
+##Fejlesztés
+Az API v5 fejlesztéséhez ötletek [issues:56](https://github.com/borazslo/miserend.hu/issues/56)
