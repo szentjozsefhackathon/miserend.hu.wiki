@@ -58,10 +58,9 @@ Elérhető: http://miserend.hu/api/v3/report
 (Léteznek még más, többé-kevésbé működő url-ek is. pl.: [itt](http://terkep.miserend.hu/jelentes.php) vagy [itt](http://miserend.hu/jelentes.php) )
 
 ####Küldés:
-* „v”: API verzió szám (pl. _2_)
 * „tid”: a templom azonosítója (mint az url-ben)
-* „text”: szöveges üzenet (kötelező, de lehet üres)
-* „timestamp”: a beküldés időpontja
+* „text” (opcionális; „pid:2” esetén kötelező): szöveges üzenet
+* „timestamp” (opcionális): a beküldés időpontja (hiánya esetén aktuális pillanat)
 * „email” (opcionális): a beküldő email címe, hogy tudjunk neki válaszolni
 * „pid”: visszajelzés típus:  
     * **0**: rossz pozíció
@@ -71,7 +70,7 @@ Elérhető: http://miserend.hu/api/v3/report
 
 ####Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
-* „text” (opcionális): „error:0” esetén a hiba szöveges leírása
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
 ##Fejlesztés
 Az API v5 fejlesztéséhez ötletek [issues:56](https://github.com/borazslo/miserend.hu/issues/56)
