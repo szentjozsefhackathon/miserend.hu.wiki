@@ -55,7 +55,7 @@ Fontos, hogy a felhasználók tudják jelezni, ha valami hibát találnak a mise
 JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
 
 Elérhető: http://miserend.hu/api/v3/report   
-(Léteznek még más, többé-kevésbé működő url-ek is. pl.: [itt](http://terkep.miserend.hu/jelentes.php) )
+(Léteznek még más, többé-kevésbé működő url-ek is. pl.: [itt](http://terkep.miserend.hu/jelentes.php) vagy [itt](http://miserend.hu/jelentes.php) )
 
 ####Küldés:
 * „v”: API verzió szám (pl. _2_)
@@ -67,6 +67,7 @@ Elérhető: http://miserend.hu/api/v3/report
     * **0**: rossz pozíció
     * **1**: hibás mise adatok
     * **2**: egyéb / ill. előbbiek részletezve
+* „dbdate” (≤v3: opcionális, v4+: kötelező): a használt adatbázis letöltöttségének ideje, timestamp vagy ÉÉÉÉ-HH-NN ÓÓ:PP:MM vagy ÉÉÉÉ-HH-NN.
 
 ####Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
