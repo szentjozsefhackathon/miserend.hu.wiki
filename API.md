@@ -50,6 +50,26 @@ Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3
 * „tid”	(_integer_): a templom azonosítója (mint az url-ben)
 * „kep” (_varchar(255)_): a kép teljes url-je
 
+##Listák / táblázatok
+Az adatokat nem csak a teljes sqlite letöltésével lehet megkapni: a megfelelő url-re küldött JSON segítségével a számunkra érdekes oszlopokkal és minden sorral tér vissza az API.
+
+**Vigyázzat!** Az egyes oszlopok / mezők neve, léte és tartalmának formátuma / értéktartománya előzetes figyelmeztetés nélkül változhat. Ezért ez a szolgáltatás rendszeresített / automatizált használata jelenleg nem ajánlott! 
+
+Elérhető: http://miserend.hu/api/v3/templomok   
+####Küldés:
+* „columns” (kötelező): a megkapni kívánt oszlopok (részleteket lásd lejjebb)
+* „format” (opcionális; alapértelmezett: „json”): a visszatérés formátuma; lehet még „text”
+* „delimiter” (opcionális; alapértelmezett: „;”): „format:json” esetén az oszlopokat elválasztó jel
+
+**Oszlopok/mezők „templomok” esetén:** id,nev,ismertnev,turistautak,orszag,megye,varos,cim,megkozelites,plebania,pleb_url,pleb_eml,egyhazmegye,espereskerulet,leiras,megjegyzes,miseaktiv,misemegj,bucsu,frissites,lat,lng,checked,
+name,alt_name,denomination,url,lon
+
+
+####Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „templomok”: a visszakapott templomok listája a kívánt mezőkkel
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása
+
 ##Visszajelzés / jelentés
 Fontos, hogy a felhasználók tudják jelezni, ha valami hibát találnak a miserendben vagy a templom adataiban.
 JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
@@ -71,6 +91,7 @@ Elérhető: http://miserend.hu/api/v3/report
 ####Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
+
 
 ##Fejlesztés
 Az API v5 fejlesztéséhez ötletek [issues:56](https://github.com/borazslo/miserend.hu/issues/56)
