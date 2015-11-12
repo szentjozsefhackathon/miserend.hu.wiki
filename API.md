@@ -22,7 +22,7 @@ Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3
 * „suly” (_int_) (v4+): az „időszak” súlya. Ha két időszak (részben) átfedi egymást, akkor a nehezebb súlyú időszak miséi érvényesek csak.
 * „datumtol” (_int_) (v4+): az „időszak” első napjának dátuma **(H)HNN** formátumban. (Rendszeresen frissítendő, mert a legközelebbi határt jelöli, ami évenként változhat.)
 * „datumig” (_int_) (v4+): az „időszak” utolsó napjának dátuma **(H)HNN** formátumban. (Rendszeresen frissítendő, mert a legközelebbi határt jelöli, ami évenként változhat.)
-* „nap” (_integer_): **1-7** (hétfő - vasárnap)
+* „nap” (_integer_): **1-7** (hétfő - vasárnap) vagy **0** (bármilyen nap). (A nulla értékre példa a karácsonyi szentmise. Ilyenkor nem számít a nap milyensége, csak a dátum: a „datumtol” és „datumig”, ami ekkor azonos.)
 * „ido” (_time_): pl.: _08:30:00_
 * „nyelv” (_varchar(3)_): a nyelv rövidítése és periódusa, több érték esetén esetén vesszőkkel elválasztva. lásd még: [[miserend-tulajdonságok]]
 * „milyen” (_varchar(10)_): minden nem nyelvi tulajdonság és periódusa, több érték esetén esetén vesszőkkel elválasztva. (A lehetséges értékek teljes listája API verziónként eltér.) lásd még: [[miserend-tulajdonságok]]
