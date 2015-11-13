@@ -84,6 +84,38 @@ Elérhető: http://miserend.hu/api/v4/login
 * „token” (_varchar(32)_): Az azonosításhoz szükséges token. Érvényességi ideje a `config.php`-ban van beállítva.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+##Felhasználó adatainak lekérdezése (v4+)
+A megfelelő url-re JSON formátumban küldött token érvényessége esetén a rendszer JSON formátumban visszaküldi a felhasználó adatait.
+
+Elérhető: http://miserend.hu/api/v4/user
+
+###Küldés:
+* „token”: egy érvényes token
+
+####Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „username”: A felhasználó felhasználó neve. (Soha nem üres.)
+* „nickname”: Becenév vagy megszólítás. (Lehetséges, hogy üres.)
+* „name”: Teljes név. (Lehetséges, hogy üres.)
+* „email”: A felhasználó email címe. (Elvileg nem lehet üres.)
+* „favorites”: A felhasználó kedvenc templomainak azonosítóinak listája/tömbje.
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása.
+
+##Felhasználó kedvenc templomai (v4+)
+A felhasználó kedven templomait le lehet kérdezni, valamint hozzá lehet adni vagy el lehet belőle venni a megfelelő url-re JSON formátumban küldött token érvényessége esetén. A rendszer JSON formátumban válaszol a kedvenc templomok megújult listájával. Először a hozzáadást hajtja végre, majd a törlést. Nem tér vissza hibajelzéssel, ha az adott templomazonosító már szerepel a kedvencek között. És akkor sem, ha olyan törlésére kerül sor, ami nem is szerepelt a kedvencek között.
+
+Elérhető: http://miserend.hu/api/v4/user/favorites
+
+###Küldés:
+* „token”: egy érvényes token
+* „add” (opcionális): A kedvencekhez hozzáadni kívánt templomok azonosítójának listája/tömbje.
+* „remove” (opcionális): A kedvencekből törölni kívánt templomok azonosítójának listája/tömbje.
+
+####Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „favorites”: A felhasználó kedvenc templomainak azonosítóinak frissült listája/tömbje.
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása.
+
 ##Visszajelzés / jelentés
 Fontos, hogy a felhasználók tudják jelezni, ha valami hibát találnak a miserendben vagy a templom adataiban.
 JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
