@@ -96,7 +96,7 @@ Elérhető: http://miserend.hu/api/v3/report
 * „text” (opcionális; „pid:2” esetén kötelező): szöveges üzenet
 * „timestamp” (opcionális): a beküldés időpontja (hiánya esetén aktuális pillanat)
 * „email” (opcionális): a beküldő email címe, hogy tudjunk neki válaszolni
-* „token” (opcionális): bejelentkezett felhasználó esetén hasznos. Felülírja a „email” értéket.
+* „token” (opcionális) (v4+): bejelentkezett felhasználó esetén hasznos. Felülírja a „email” értéket.
 * „pid”: visszajelzés típus:  
     * **0**: rossz pozíció
     * **1**: hibás mise adatok
