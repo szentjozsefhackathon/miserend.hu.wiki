@@ -73,7 +73,7 @@ name,alt_name,denomination,url,lon
 ##Felhasználó azonosítás (v4+)
 Bizonyos API funkciókhoz szükséges (pl. kedvencek szinkronizálása) vagy lehetséges (pl. visszajelzés) a felhasználó azonosítása. A megfelelő url-re JSON formátumban küldött név-jelszó páros érvényessége esetén egy token-t küld vissza a rendszer JSON formátumban.
 
-Elérhető: http://miserend.hu/api/v4/token
+Elérhető: http://miserend.hu/api/v4/login
 
 ###Küldés:
 * „username”: a felhasználó regisztrált neve (e-mail címmel nem működik)
