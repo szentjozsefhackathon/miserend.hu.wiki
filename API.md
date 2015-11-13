@@ -70,6 +70,20 @@ name,alt_name,denomination,url,lon
 * „templomok”: a visszakapott templomok listája a kívánt mezőkkel
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+##Felhasználó azonosítás (v4+)
+Bizonyos API funkciókhoz szükséges (pl. kedvencek szinkronizálása) vagy lehetséges (pl. visszajelzés) a felhasználó azonosítása. A megfelelő url-re JSON formátumban küldött név-jelszó páros érvényessége esetén egy token-t küld vissza a rendszer JSON formátumban.
+
+Elérhető: http://miserend.hu/api/v4/token
+
+###Küldés:
+* „username”: a felhasználó regisztrált neve (e-mail címmel nem működik)
+* „password”: a jelszó egyszerű szövegként (egyszer talán lesz https)
+
+####Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „token” (_varchar(32)_): Az azonosításhoz szükséges token. Érvényességi ideje a `config.php`-ban van beállítva.
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása
+
 ##Visszajelzés / jelentés
 Fontos, hogy a felhasználók tudják jelezni, ha valami hibát találnak a miserendben vagy a templom adataiban.
 JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
@@ -82,6 +96,7 @@ Elérhető: http://miserend.hu/api/v3/report
 * „text” (opcionális; „pid:2” esetén kötelező): szöveges üzenet
 * „timestamp” (opcionális): a beküldés időpontja (hiánya esetén aktuális pillanat)
 * „email” (opcionális): a beküldő email címe, hogy tudjunk neki válaszolni
+* „token” (opcionális): bejelentkezett felhasználó esetén hasznos. Felülírja a „email” értéket.
 * „pid”: visszajelzés típus:  
     * **0**: rossz pozíció
     * **1**: hibás mise adatok
