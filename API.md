@@ -1,5 +1,7 @@
 Az aktuális API verzió az **API v4**. Az API v3 még támogatott, de kevesebb/pontatlanabb adatokat tartalmaz a misékről. A már nem támogatott API verziók mindenre a „2” szöveges értékkel tér vissza.
 
+Az API-val jelenleg http-n keresztül lehet kommunikálni. Várhatóan még az API v4 életében megjelenik a lehetőség a https használatára. Az [API v5](https://github.com/borazslo/miserend.hu/issues/56) pedig kötelezővé teszi majd a https használatát (legalább a bejelentkezésnél?).
+
 **Kérünk minden API használót, hgy vegye fel velünk a kapcsolatot!**
 
 ##Adatbázis frissítettsége (v3+)
