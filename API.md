@@ -72,6 +72,23 @@ name,alt_name,denomination,url,lon
 * „templomok”: a visszakapott templomok listája a kívánt mezőkkel
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+##Új felhasználó regisztrálása (v4+)
+Az API-n keresztül lehetséges új miserend felhasználó regisztrálása is. A megfelelő url-re JSON formátumban küldött adatok esetén JSON választ ad a rendszer.
+
+Elérhető: http://miserend.hu/api/v4/signup
+
+###Küldés:
+* „username”: a felhasználó regisztrált neve. (Maximum 20 karakter. Ékezetek és speciális karakterek nélkül.)
+* „email”: a felhasználó email címe. (A regisztrációról értesítést kap.)
+* „password”: a jelszó egyszerű szövegként. (Jelenleg nincsen összetettségi követelmény.)
+* „nickname” (opcionális): Becenév vagy megszólítás.
+* „name” (opcionális): Teljes név.
+
+
+####Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása. Ez olyan fontos üzeneteket tartalmazhat, mint hogy már foglalt a felhasználónév.
+
 ##Felhasználó azonosítás (v4+)
 Bizonyos API funkciókhoz szükséges (pl. kedvencek szinkronizálása) vagy lehetséges (pl. visszajelzés) a felhasználó azonosítása. A megfelelő url-re JSON formátumban küldött név-jelszó páros érvényessége esetén egy token-t küld vissza a rendszer JSON formátumban.
 
