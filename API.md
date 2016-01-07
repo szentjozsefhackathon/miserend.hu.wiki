@@ -43,8 +43,8 @@ Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3
 * „megkozelites” (_varchar(255)_): a templom megközelíthetősége szövegesen leírva (gyakran üres)
 * „lng” (_float_): a koordináta hosszúsági foka pl. _24.9018_
 * „lat” (_float_): a koordináta szélességi foka pl. _46.5643_
-* „nyariido” (_varchar(10)_): a templomban a nyári idő kezdete az aktuális évben (!), **ÉÉÉÉ-HH-NN**
-* „teliido” (_varchar(10)_): a templomban a téli idő kezdete az aktuális évben (!), **ÉÉÉÉ-HH-NN**
+* ~~„nyariido” (_varchar(10)_) (≤v3): a templomban a nyári idő kezdete az aktuális évben (!), **ÉÉÉÉ-HH-NN**~~
+* ~~„teliido” (_varchar(10)_) (≤v3): a templomban a téli idő kezdete az aktuális évben (!), **ÉÉÉÉ-HH-NN**~~
 * „kep” (_varchar(255)_): a templomhoz elérhető első/fő kép teljes url-je, pl.: _http://miserend.hu/kepek/templomok/3761/templom2.jpg_
 
 #### képek: „kep” (v2+)
@@ -63,7 +63,7 @@ Elérhető: http://miserend.hu/api/v3/templomok
 * „format” (opcionális; alapértelmezett: „json”): a visszatérés formátuma; lehet még „text”
 * „delimiter” (opcionális; alapértelmezett: „;”): „format:json” esetén az oszlopokat elválasztó jel
 
-**Oszlopok/mezők „templomok” esetén:** id,nev,ismertnev,turistautak,orszag,megye,varos,cim,megkozelites,plebania,pleb_url,pleb_eml,egyhazmegye,espereskerulet,leiras,megjegyzes,miseaktiv,misemegj,bucsu,frissites,lat,lng,checked,
+**Oszlopok/mezők „templomok” esetén:** id,nev,ismertnev,turistautak,orszag,megye,varos,cim,megkozelites,plebania,pleb_url,pleb_eml,egyhazmegye,espereskerulet,leiras,megjegyzes,miseaktiv,misemegj,bucsu,frissites,lat,lon,geochecked,
 name,alt_name,denomination,url,lon
 
 
