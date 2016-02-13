@@ -39,7 +39,7 @@ Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3
 * „megye” (_varchar(80)_): a megye egyszerű neve kiírva 
 * „varos” (_varchar(80)_): a város neve kiírva. külföld esetén zároljelben másik nyelven pl. _Kolozsvár (Cluja-Napoca)_
 * „cim” (_varchar(255)_): a templom (és nem a plébánia) hivatalos posta címe (ország és város nélkül)
-* „geocim” (_varchar(255)_): a koordináták alapján visszafejtet lehetséges posta cím (leginkább akkor használjuk, ha a „cim” üres)
+* „geocim” (_varchar(255)_) (≤v4): a koordináták alapján visszafejtet lehetséges posta cím (leginkább akkor használjuk, ha a „cim” üres)
 * „megkozelites” (_varchar(255)_): a templom megközelíthetősége szövegesen leírva (gyakran üres)
 * „lng” (_float_): a koordináta hosszúsági foka pl. _24.9018_
 * „lat” (_float_): a koordináta szélességi foka pl. _46.5643_
