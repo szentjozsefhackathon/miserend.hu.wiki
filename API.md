@@ -4,12 +4,12 @@ Az API-val jelenleg http-n keresztül lehet kommunikálni. Várhatóan még az A
 
 **Kérünk minden API használót, hgy vegye fel velünk a kapcsolatot!**
 
-##Adatbázis frissítettsége (v3+)
+## Adatbázis frissítettsége (v3+)
 Egyet ad vissza, ha adott dátum óta nem volt változás a miserendek és templomok között. (A képek közötti változást nem vizsgálja.) Egyébként nullát.
 
 Elérhető:  http://miserend.hu/api/v3/updated/2015-01-16   
 
-##Adatbázis
+## Adatbázis
 SQLite formátumban a templomok, misék és képek. Naponta frissül.
 
 Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3   
@@ -52,13 +52,13 @@ Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3
 * „tid”	(_integer_): a templom azonosítója (mint az url-ben)
 * „kep” (_varchar(255)_): a kép teljes url-je
 
-##Listák / táblázatok
+## Listák / táblázatok
 Az adatokat nem csak a teljes sqlite letöltésével lehet megkapni: a megfelelő url-re küldött JSON segítségével a számunkra érdekes oszlopokkal és minden sorral tér vissza az API.
 
 **Vigyázzat!** Az egyes oszlopok / mezők neve, léte és tartalmának formátuma / értéktartománya előzetes figyelmeztetés nélkül változhat. Ezért ez a szolgáltatás rendszeresített / automatizált használata jelenleg nem ajánlott! 
 
 Elérhető: http://miserend.hu/api/v3/templomok   
-####Küldés:
+#### Küldés:
 * „columns” (kötelező): a megkapni kívánt oszlopok (részleteket lásd lejjebb)
 * „format” (opcionális; alapértelmezett: „json”): a visszatérés formátuma; lehet még „text”
 * „delimiter” (opcionális; alapértelmezett: „;”): „format:json” esetén az oszlopokat elválasztó jel
@@ -67,17 +67,17 @@ Elérhető: http://miserend.hu/api/v3/templomok
 name,alt_name,denomination,url,lon
 
 
-####Válasz:
+#### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „templomok”: a visszakapott templomok listája a kívánt mezőkkel
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
-##Új felhasználó regisztrálása (v4+)
+## Új felhasználó regisztrálása (v4+)
 Az API-n keresztül lehetséges új miserend felhasználó regisztrálása is. A megfelelő url-re JSON formátumban küldött adatok esetén JSON választ ad a rendszer.
 
 Elérhető: http://miserend.hu/api/v4/signup
 
-###Küldés:
+#### Küldés:
 * „username”: a felhasználó regisztrált neve. (Maximum 20 karakter. Ékezetek és speciális karakterek nélkül.)
 * „email”: a felhasználó email címe. (A regisztrációról értesítést kap.)
 * „password”: a jelszó egyszerű szövegként. (Jelenleg nincsen összetettségi követelmény.)
@@ -85,33 +85,33 @@ Elérhető: http://miserend.hu/api/v4/signup
 * „name” (opcionális): Teljes név.
 
 
-####Válasz:
+#### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása. Ez olyan fontos üzeneteket tartalmazhat, mint hogy már foglalt a felhasználónév.
 
-##Felhasználó azonosítás (v4+)
+## Felhasználó azonosítás (v4+)
 Bizonyos API funkciókhoz szükséges (pl. kedvencek szinkronizálása) vagy lehetséges (pl. visszajelzés) a felhasználó azonosítása. A megfelelő url-re JSON formátumban küldött név-jelszó páros érvényessége esetén egy token-t küld vissza a rendszer JSON formátumban.
 
 Elérhető: http://miserend.hu/api/v4/login
 
-###Küldés:
+#### Küldés:
 * „username”: a felhasználó regisztrált neve (e-mail címmel nem működik)
 * „password”: a jelszó egyszerű szövegként (egyszer talán lesz https)
 
-####Válasz:
+#### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „token” (_varchar(32)_): Az azonosításhoz szükséges token. Érvényességi ideje a `config.php`-ban van beállítva.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
-##Felhasználó adatainak lekérdezése (v4+)
+## Felhasználó adatainak lekérdezése (v4+)
 A megfelelő url-re JSON formátumban küldött token érvényessége esetén a rendszer JSON formátumban visszaküldi a felhasználó adatait.
 
 Elérhető: http://miserend.hu/api/v4/user
 
-###Küldés:
+#### Küldés:
 * „token”: egy érvényes token
 
-####Válasz:
+#### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „username”: A felhasználó felhasználó neve. (Soha nem üres.)
 * „nickname”: Becenév vagy megszólítás. (Lehetséges, hogy üres.)
@@ -120,29 +120,29 @@ Elérhető: http://miserend.hu/api/v4/user
 * „favorites”: A felhasználó kedvenc templomainak azonosítóinak listája/tömbje.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása.
 
-##Felhasználó kedvenc templomai (v4+)
+## Felhasználó kedvenc templomai (v4+)
 A felhasználó kedven templomait le lehet kérdezni, valamint hozzá lehet adni vagy el lehet belőle venni a megfelelő url-re JSON formátumban küldött token érvényessége esetén. A rendszer JSON formátumban válaszol a kedvenc templomok megújult listájával. Először a hozzáadást hajtja végre, majd a törlést. Nem tér vissza hibajelzéssel, ha az adott templomazonosító már szerepel a kedvencek között. És akkor sem, ha olyan törlésére kerül sor, ami nem is szerepelt a kedvencek között.
 
 Elérhető: http://miserend.hu/api/v4/user/favorites
 
-###Küldés:
+#### Küldés:
 * „token”: egy érvényes token
 * „add” (opcionális): A kedvencekhez hozzáadni kívánt templomok azonosítójának listája/tömbje.
 * „remove” (opcionális): A kedvencekből törölni kívánt templomok azonosítójának listája/tömbje.
 
-####Válasz:
+#### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „favorites”: A felhasználó kedvenc templomainak azonosítóinak frissült listája/tömbje.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása.
 
-##Visszajelzés / jelentés
+## Visszajelzés / jelentés
 Fontos, hogy a felhasználók tudják jelezni, ha valami hibát találnak a miserendben vagy a templom adataiban.
 JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
 
 Elérhető: http://miserend.hu/api/v3/report   
 (Léteznek még más, többé-kevésbé működő url-ek is. pl.: [itt](http://terkep.miserend.hu/jelentes.php) vagy [itt](http://miserend.hu/jelentes.php) )
 
-####Küldés:
+#### Küldés:
 * „tid”: a templom azonosítója (mint az url-ben)
 * „text” (opcionális; „pid:2” esetén kötelező): szöveges üzenet
 * „timestamp” (opcionális): a beküldés időpontja (hiánya esetén aktuális pillanat)
@@ -154,10 +154,27 @@ Elérhető: http://miserend.hu/api/v3/report
     * **2**: egyéb / ill. előbbiek részletezve
 * „dbdate” (≤v3: opcionális, v4+: kötelező): a használt adatbázis letöltöttségének ideje, timestamp vagy ÉÉÉÉ-HH-NN ÓÓ:PP:MM vagy ÉÉÉÉ-HH-NN.
 
-####Válasz:
+#### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+## Fénykép feltöltése templomokhoz (v4+)
+Lehetséges fénykép beküldése bármelyik templomhoz. A beküldött képek jelenleg azonnal megjelennek a honlapon. Ez változhat majd, hogy nem regisztrált felhasználóknak csak jóváhagyás után jelenik meg a fényképük. JSON formátumba kell küldeni az adatokat és JSON formátumban válaszol az API.
 
-##Fejlesztés
+**Fontos** felhívni a beküldő figyelmét, hogy a fénykép feltöltésével **a)** a fotó jogos tulajdonosának jelenti ki magát **b)** a kép felhasználói jogait teljesen (de nem kizárólagosan) átadja a miserend.hu-nak (és a hozzá tartozó alkalmazásoknak).
+
+Elérhető: http://miserend.hu/api/v4/upload
+
+#### Küldés:
+* „tid”: a templom azonosítója (mint az url-ben)
+* „photo”: a fénykép fájl streamje base64 kódolású stringben a megfelelő `data:image/jpeg;base64,` előtaggal. PHP-ban ez így állítható elő: 
+```
+$photo = 'data:'.$_FILES['fileToUpload']['type'].';base64,'.base64_encode(file_get_contents($_FILES['fileToUpload']['tmp_name']));
+```
+A kép formátuma lehet `image/jpg`, `image/jpeg`, `image/gif`, `image/png`. Van felső méret korlát is.
+#### Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása
+
+## Fejlesztés
 Az API v5 fejlesztéséhez ötletek [issues:56](https://github.com/borazslo/miserend.hu/issues/56)
