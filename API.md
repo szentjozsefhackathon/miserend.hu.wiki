@@ -72,6 +72,30 @@ name,alt_name,denomination,url,lon
 * „templomok”: a visszakapott templomok listája a kívánt mezőkkel
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+## Közeli templomok és misék (v4+)
+Adott koordinátákhoz legközelebbi templomok listáját adja vissza az adott napi misékkel együtt.
+
+Elérhető: http://miserend.hu/api/v4/nearby
+
+### Küldés:
+JSON formában kell átküldeni a következőket:
+* „lat” (_float_, kötelező): a szélességi fok, -90 < x < 90
+* „lon” (_float_, kötelező): a hosszúsági fok, -180 < c < 90
+
+### Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „templomok”: A közeli templomok listája
+    * „id”
+    * „nev”
+    * „ismertnev”
+    * „varos”
+    * „tavolsag” (_integer_): távolság méterben
+    * „misek”: az adott napi szentmisék listája
+        * „idopont” (_YYYY-MM-NN HH:ii:ss_): a szentmise időpontja
+        * „informacio” (_string_, opcionális): megjegyzés, nyelv, stílus, satöbbi.
+
+
+
 ## Új felhasználó regisztrálása (v4+)
 Az API-n keresztül lehetséges új miserend felhasználó regisztrálása is. A megfelelő url-re JSON formátumban küldött adatok esetén JSON választ ad a rendszer.
 
