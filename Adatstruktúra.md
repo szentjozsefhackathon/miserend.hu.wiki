@@ -28,7 +28,7 @@ Az egyes misézőhelyekhez tartozó miserendnek az általános leírása és ver
 | name | type | description|
 | :---         |     :---:      |          :--- |
 | church_id   | integer, non_null   | a misézőhely azonosítója (mint az url-ben)    |
-| service_hours     | valami hosszú szöveg, lehet üres       | Egy megfelelő XML formátumban megadva, hogy milyen időszakban milyen misék vannak. A szintakszis leírását lást: #144    |
+| service_hours     | valami hosszú szöveg, lehet üres       | Egy megfelelő XML formátumban megadva, hogy milyen időszakban milyen misék vannak. A szintakszis leírását lást: [#144](https://github.com/borazslo/miserend.hu/issues/144)    |
 | ical   | string/varchar, lehet üres  | Egy hosszú url ami egy ical formátumú calendar fáljra mutat. Ha ez ki van töltve (és működik), akkor a konkrét nap konkrét miséit ebből generáljuk és a `service_hours`-t csak szépen megjenítjük|
 | notes vagy hasonló  | nem túl hosszú szöveg   | kiegészítő szöveges megjegyzés. pl.: "péntekenként az alagsoron át lehet bejutni amisére. Korábban ez volt a `templom.misemegj` |
 | user_id | integer, non_null | A felhasználó azonosítója, aki ezt a miserendet létrehozta (módosítván az előző verziót). Javítási javaslatnál is a jóváhagyó azonosítója és nem a beküldőé (aki vagy van, vagy nincs) |
