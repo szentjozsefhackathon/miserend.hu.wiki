@@ -1,3 +1,12 @@
+## orszagok
+Mezők: id, nev, telkod, ok, kiemelt
+
+Leginkább a `templomok` tábla használja, arra, hogy a `templomok.orszag` helyére beillessze e megfelelő `orszagok.nev` részt. Valamint a misézőhely szerkesztésénél legördülőből ki lehet választani az országot. Ám ez nem lesz helyes mert OSM adatból érjük majd el ezt is, ugyebár.
+Nagyon sok helyen teszünk különbséget magyarországi és külföldi templomok között. Például másképp jelenhet meg a név. Vagy statisztikáknál is a fókusz a hazai templomokon van. Magyarország a 12-es. 
+
+Szívem szerint leépíteném és kiiktatnám ezt.
+
+
 ## remarks
 Ezek a befutott szöveges javítási javaslatok, észrevételek amik az egyes templomkhoz befutnak.
 
