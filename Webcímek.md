@@ -41,3 +41,14 @@ Messages: ?
 - https://miserend.hu/terkep?map=13/47.63104080378704/19.243326187133793&tid=408
 - https://miserend.hu/terkep?map=10/46.07834040289311/18.246909050000028&boundary=relation:22234
 
+## TODO
+/termplom/list
+/egyhazmegye/list
+/eventscatalogue
+/health
+/apitest
+/josm
+/stat
+/impresszum
+/templom/{tid}/ujeszrevetel
+/templom/{tid}/ujkep
