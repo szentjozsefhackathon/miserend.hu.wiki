@@ -1,4 +1,4 @@
-## / - Kezdőlap
+## Kezdőlap (/)
 
 Kezdőoldal.
 Kijelentkezett felhasználók számára: Véletlenszerű templom, mobil app doboz, mise/templom kereső, kedvenc templomok tízes listája.
@@ -10,7 +10,7 @@ Kijelentkezett felhasználók számára: Véletlenszerű templom, mobil app dobo
 - https://miserend.hu/
 - https://miserend.hu/?templom=408
 
-## /templom/{tid} - Templom adatlap.
+## Templom adatlap (/templom/{tid})
 
 Templomok adatlapja.
 
@@ -20,7 +20,7 @@ Templomok adatlapja.
 **Példa**
 - https://miserend.hu/templom/408
 
-## /terkep - OSM térkép
+## OSM térkép (/terkep)
 
 OSM térkép, leaflet library rajzolja ki.
 Messages: ?
