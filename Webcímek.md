@@ -52,3 +52,14 @@ Messages: ?
 - /impresszum
 - /templom/{tid}/ujeszrevetel
 - /templom/{tid}/ujkep
+- /remark/add/{tid}
+- /templom/{church_id}/changeholders
+- /templom/{church_id}/eszrevetelek
+- /remark/list/{church_id}
+- /hazirend
+- /gdpr
+- /ajax/chat/users
+- /ajax/chat/send
+- /ajax/favorite
+- /church/favorite
+- /church/create
