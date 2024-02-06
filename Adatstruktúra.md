@@ -1,3 +1,34 @@
+## crons
+Van sokféle automatizmus amit rendszeresen le szeretnénk futtatni, hogy minden rendben legyen a honlapunkon. És mivel jó sok féle van, ezért a crontab-ban egyetlen paranccsal mondjuk 4 percenként lehívjuk a miserend.hu/cron oldalt. A /cron az mindig megnézi, hogy az alábbi táblázatból melyik deadline_at jött már el, és azok közül egyet megcsinál, ami éppen következik. De azért valami /cron?cron_id=23 formával is meg lehet hívni egyet-egyet leginkább debug miatt. Mert amúgy a crontab-ban nem kérünk emailes értesítést mert sajnos túl sok lenne.
+
+| mezőnév      | típus        | nullable | leírás  |
+|--------------|--------------|----------|---------|
+| class          | rövid szöveg       | Nem     | Amit futtatni akarunk az mindig a `class::function()` meghívásával történik.|
+| function | rövid szöveg       | Nem     |  lásd: class |
+| frequency          | rövid szöveg       | Nem     | Az hogy milyen gyakran fusson le valami. Pl. "1 hour" vagy "20 minutes". Úgy számolunk mindig, hogy  `deadline_at = strtotime(now() . " +".frequency)` |
+| from          | rövid szöveg       | Nem     | Van, hogy mondjuk csak éjszaka szeretnénk valamit futtatni és sosem nappal, mert túl sok erőforrást eszik meg. Ilyenkor a from = 1am és az until = 6am. Hát ja, mindkét időpontnak azonos naphoz van sázmítva! Vagyis a from=10pm és until=6am hibára fut. Szövegesen van megadva, hogy "1 am". Olyan dolgokat lehet megadni, amit a phpnak a strotime() függvénye tud értelmezni. |
+| until          | rövid szöveg       | Nem     | lásd: from |
+| deadline_at | datetime vagy timestamp  | Nem kéne  | Hogy milyen időpont után kell(ene) újra futnia. Ha ennek az értéke kisebb mint a jelen ideje, akkor lefut, amint teheti. |
+| attempts | szám | 0 ám ha minden jó | Hogy hányszor próbálkoztunk sikertelenül lefuttatni ezt a feladatot. Valahol van egy beállítás, hogy ha mondjuk 100 szor sikertelen, akkor légyszi adja fel és ne eméssze az erőforrásokat tovább.  |
+| lastsuccess_at | datetime vagy timestamp  | Nem kéne  | Az időpont, hogy mikor sikerült ennek utoljára lefutnia. Hogy ki tudjuk számolni az új deadline_at -t.  |
+| created_at és updated_at | datetime vagy timestamp  | Nem | Csak a laravel miatt került ide. |
+
+Néhány sorról a táblázatban
+* \Api\Sqlite::cron() -> Naponta legyártjuk a miserend_v{number}.sqlite fájlokat. Ezeket töltik be a miserend alkalmazások, ezért elég fontosak.
+* \ExternalApi\OverpassApi::clearOldCache() -> Az externelapi hívások respone értékeit nyersen fájlban tároljuk, és újra is használjuk. De ha valami már úgyis túl van a cache idején, akkor szépen törlődjenek.
+* \KeywordShortcut::updateAll() -> Ez az osm varázslás átalakítása révén érvényét veszíti
+* \Distance::updateSome() -> Nagyon sok templom nagyon sok szomszédjának az útvonaltervezős számításait fokozatosan végeztük.
+* \ExternalApi\OverpassApi::updaeUrlMiserend() -> Megnézi az OSM-ből az összes olyan izét (node,way,relation) amiben szerepel az url:miserend tag. És szépen hozzárendelni a megfelelő templomhoz az adatbázisunkban, ha még nem történt meg. 
+* \OSM::checkUrlMiserend() -> Azt hiszem az előző kiegészítése: megnézni, hogy minden rendben van-e az OSM és miserend.hu összefűzésével
+* \OSM:checkBoundaries() -> Juj, elfelejtettem. De az osm világ miatt úgyis átalakul. Ennek van köze ahhoz, hogy egy egy OSM alapú templom melyik egyházmegyéhez tartozik a világban.
+* \Token::cleanOut() -> Tokenek a belépéses világhoz kellettek és ott a régiek takarítása. Az új auth rendszerre felejtős.
+* \Message::clean() -> Üzeneteket és akár hibaüzeneteket `new \Message()` formában adhatunk meg és az azonos token-el rendelkező legközelebbi oldalbetöltésnél kiírja nekünk. De jól jön némi takarítás pl. a soha meg nem jelentetett üzenetek miatt
+* \Photos::cron() -> A fotók kapcsán volt pár dolog amit rendszeresen ellenőriztünk: vannak-e kicsi előképek, tudjuk-e a képnek a méreteit pixelben hogy könnyű legyen elemezni, meg egyáltalán megvan-e minden kép. Egy jól működő rendszerben ez is kidobható. 
+* \Crons::gorogkatolizalas() -> A magyar nyelvtan új szabályai szerint helyesen "görögkatolikus" és "római katolikus" igen... Szóval nézzük át, hogy valaki csinált-e butaságot ... De végülis ez sem kell, csak ha már egyszer volt egy naaagy takarítás és rendszeresen régi adatokat töltöttem be, akkor jól jött egy ilyen takarító script.
+* \User::sendActivationNotification() -> Ha valaki regisztrált, de nagyon régen nem lépett be, akkor küldünk neki emailt meg aztán töröljük... Avagy ez is egy fontos automatizmus. Egyszerre cska vagy 20 emailt mert elküldeni és azt is csak éjjel, mert azért eszi ez az erőforrásokat
+* \User::sendUpdateNotification() -> Kedves felahsználó, légyszi nézz rá a templomodra, hogy minden adat jó-e. Tök sokat segít egy ilyen automata email. Ez is csak éjszaka és egyszerre keveset.
+* \User::deleteNonActivatedUsers() -> Aki regisztrált, de sosem lépett be az kap némi értesítőt (sendActivationNotification()) és végül töröljük. Ez is csak éjszaka és egyszerre keveset.
+
 ## misek
 Egyik legfontosabb tábla jelenleg. Ebben van, hogy hol milyen misék vannak jelenleg. Nem szeretem a struktráját. Lásd #144
 
