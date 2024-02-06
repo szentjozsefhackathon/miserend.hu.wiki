@@ -29,6 +29,22 @@ Néhány sorról a táblázatban
 * \User::sendUpdateNotification() -> Kedves felahsználó, légyszi nézz rá a templomodra, hogy minden adat jó-e. Tök sokat segít egy ilyen automata email. Ez is csak éjszaka és egyszerre keveset.
 * \User::deleteNonActivatedUsers() -> Aki regisztrált, de sosem lépett be az kap némi értesítőt (sendActivationNotification()) és végül töröljük. Ez is csak éjszaka és egyszerre keveset.
 
+## emails
+Jó pár emailt küldünk ki. Van amit rögtön azonnal, más emailek meg ráérnek. Meg hát a terhelés csökkentése érdekében sem kéne mindig azonnal küldeni a mailt.
+
+| mezőnév      | típus        | nullable | leírás  |
+|--------------|--------------|----------|---------|
+| to, header, subject, body | szöveg | Nem     | Ezek amik mennek a PHPMailer-be. Persze dev környezetben a mailcatcher-nek kéne küldeni mindent. |
+| type | rövid szöveg       | Nem     | Mégis legyen valami jelölő, hogy ez milyen email. Pl. hogy felhasználó jelszavának újraküldése az, vagy értesítés egy észrevételről. Gyakorlatilag itt az a string van, ami a twig-ben az email sablonjának a neve. |
+| updated_at, created_at | időpont |  | laravel miatt van csak. nekem nem is kell. Na jó, kell azért az nekünk, hogy mikor is ment ki a levél. |
+| status | enum('queued','sending', 'error', 'sent') | Nem     | Hogy mi is történt a levéllel. Be lehet állítani a sorba (queued) és akkor legközelebb kimegy amikor eljön az ideje. (Kéne hozzá egy cron job a crons táblába.). 'Sending' esetén elkezdődött és aztán elvileg megváltozik, ha nem dől össze minden: 'sent' = minden ok. 'error' = hát ja, nem mindig minden ok. |
+
+A `to` mező az email cím, nem pedig felhasználó név, mert küldünk bőven emaileket olyanoknak is, akik nem felhasználók. Pl. regisztráláskor. De ha valaki észrevételt küldött be, akkor ő is kaphat (!) különféle válaszleveleket.
+
+FIGYELEM: Szenzitív adatok! Egyrészt annak akinek küldjük itt a címe. De a szöveg tartalma is lehet...
+
+
+
 ## misek
 Egyik legfontosabb tábla jelenleg. Ebben van, hogy hol milyen misék vannak jelenleg. Nem szeretem a struktráját. Lásd #144
 
