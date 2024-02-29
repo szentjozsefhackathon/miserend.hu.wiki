@@ -31,6 +31,23 @@ Olyan szerkesztők esetén, amik támogatják a fájlok megnyitását böngész�
 `SYMFONY_IDE="phpstorm://open?file=%f&line=%l&/miserend/>/Users/username/folder/to/source/miserend.hu/"`
 A beállítás lehetőségeit a [Symfony dokumentációja részletezi](https://symfony.com/doc/current/reference/configuration/framework.html#ide) (a dokumentáció a framework.yaml beállításáról ír, de a `SYMFONY_IDE` környezeti változó tartalma azonos, és célszerű ezt használni az IDE beállítására). Néhány szerkesztő amit fogadni tudja a fájlmegnyitást: phpstorm, sublime, textmate, macvim, emacs, atom és vscode
 
+**miserend-build konténer és a webpack beállítás**
+
+A Webpack felelős azért, hogy az sass fájlokból css legyen és a javascript fájlokat is kompatibilis módon újrafordítsa (babel segítségével). Továbbá a Webpack verziózza az elkészült fájlokat és így garantálja, hogy frissülés esetén a kliensek azonnal a legfrissebb változatot lássák. Fejlesztői környezetben egy build szerver fut folyamatosan, figyeli a változásokat és újratölti a weboldalt változás esetén. Azért, hogy a prod környezetben ne legyen port nyitva, a build szerver portját külön egy `composer.override.yaml` fájlban kell definiálni:
+```
+version: "3.8"
+
+services:
+  miserend-build:
+    ports:
+      - ${MISEREND_WEBPACK_DEV_SERVER_PORT}:${MISEREND_WEBPACK_DEV_SERVER_PORT}
+```
+
+Ezzel együtt a `.env.local` fájlba fel kell venni a `MISEREND_WEBPACK_DEV_SERVER_PORT` értékét:
+```
+MISEREND_WEBPACK_DEV_SERVER_PORT=8082
+```
+
 ### Régi rendszer beállítása
 
 A régi rendszer beállítása a `config/config.php` fájlban történik. A fájl tartalmához a mintát a `config/config.dist.php` szolgáltatja, ezt kell másolni és testre szabni.
