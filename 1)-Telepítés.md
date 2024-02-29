@@ -34,7 +34,7 @@ A beállítás lehetőségeit a [Symfony dokumentációja részletezi](https://s
 **miserend-build konténer és a webpack beállítás**
 
 A Webpack felelős azért, hogy az sass fájlokból css legyen és a javascript fájlokat is kompatibilis módon újrafordítsa (babel segítségével). Továbbá a Webpack verziózza az elkészült fájlokat és így garantálja, hogy frissülés esetén a kliensek azonnal a legfrissebb változatot lássák. Fejlesztői környezetben egy build szerver fut folyamatosan, figyeli a változásokat és újratölti a weboldalt változás esetén. Azért, hogy a prod környezetben ne legyen port nyitva, a build szerver portját külön egy `composer.override.yaml` fájlban kell definiálni:
-```
+```yaml
 version: "3.8"
 
 services:
