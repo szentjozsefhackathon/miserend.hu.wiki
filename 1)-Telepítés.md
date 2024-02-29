@@ -22,7 +22,7 @@ Ez célszerűen egy másolat a `.env` fájlból (`.env.local` néven) és annak 
 
 Az adatbázis kapcsolatot a DATABASE_URL környezeti változó tartalmazza: `<driver>://<username>:<password>@<host>:<port>/<database>`
 Kötelező a verziót is megadni a `serverVersion` paraméterrel, illetve célszerű a karakterkódolást is, a `charset` paraméterben. Példa:
-`DATABASE_URL="mysql://root:pw@127.0.0.1:3306/miserend?serverVersion=5.7.x&charset=utf8"`
+`DATABASE_URL="mysql://user:pw@127.0.0.1:3306/miserend?serverVersion=5.7.x&charset=utf8"`
 A pontos verziót [Docker Hub](https://hub.docker.com/_/mysql/tags?page=1&name=5.7) oldalról lehet kinézni.
 
 **Fájlok megnyitása fejlesztői környezetben (IDE)**
