@@ -89,6 +89,8 @@ JSON formában kell átküldeni a következőket:
     * „nev”
     * „ismertnev”
     * „varos”
+    * „lat”
+    * „lon”
     * „tavolsag” (_integer_): távolság méterben
     * „misek”: az adott napi szentmisék listája
         * „idopont” (_YYYY-MM-NN HH:ii:ss_): a szentmise időpontja
