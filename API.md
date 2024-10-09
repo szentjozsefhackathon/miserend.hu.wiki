@@ -72,6 +72,33 @@ name,alt_name,denomination,url,lon
 * „templomok”: a visszakapott templomok listája a kívánt mezőkkel
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+
+## Egy misézőhely adata és miséi röviden (v4+)
+Egy templom adatát adja vissza. Csak röviden, a legszükségesebb adatokkal. Az aktuális napi misék rendjét is hozza.
+
+Elérhető: http://miserend.hu/api/v4/church
+
+### Küldés:
+JSON formában kell átküldeni a következőt:
+* „id” (_integer_, kötelező): a templom azonosítója
+
+### Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „text” (opcionális): „error:1” esetén a hiba szöveges leírása
+
+* „id”
+* „nev”
+* „ismertnev”
+* „varos”
+* „lat”
+* „lon”
+* „tavolsag” (_integer_): távolság méterben
+* „misek”: az adott napi szentmisék listája
+    * „idopont” (_YYYY-MM-NN HH:ii:ss_): a szentmise időpontja
+    * „informacio” (_string_, opcionális): megjegyzés, nyelv, stílus, satöbbi., ha van
+
+
+
 ## Közeli templomok és misék (v4+)
 Adott koordinátákhoz legközelebbi templomok listáját adja vissza az adott napi misékkel együtt.
 
@@ -94,7 +121,7 @@ JSON formában kell átküldeni a következőket:
     * „tavolsag” (_integer_): távolság méterben
     * „misek”: az adott napi szentmisék listája
         * „idopont” (_YYYY-MM-NN HH:ii:ss_): a szentmise időpontja
-        * „informacio” (_string_, opcionális): megjegyzés, nyelv, stílus, satöbbi.
+        * „informacio” (_string_, opcionális): megjegyzés, nyelv, stílus, satöbbi., ha van
 
 
 
