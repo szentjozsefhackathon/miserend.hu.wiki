@@ -15,6 +15,8 @@ SQLite formátumban a templomok, misék és képek. Naponta frissül.
 Elérhető: http://miserend.hu/fajlok/sqlite/miserend_v3.sqlite3   
 (Léteznek még többé-kevésbé működő más url-ek is.)   
 
+**Vigyázat! A 2025 első felében várható felújítás a _misék_ adattáblát biztosan meg fogja változtatni!**
+
 #### misék: „misek”
 * „mid”	(_integer not null_): mise azonosító
 * „tid”	(_integer_): a templom azonosítója (mint az url-ben)
@@ -86,6 +88,8 @@ JSON formában kell átküldeni a következőt:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
 * „text” (opcionális): „error:1” esetén a hiba szöveges leírása
 
+Majd következik egy _templom_ tömb és adatai.
+
 * „id”
 * „nev”
 * „ismertnev”
@@ -111,18 +115,22 @@ JSON formában kell átküldeni a következőket:
 
 ### Válasz:
 * „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
-* „templomok”: A közeli templomok listája
-    * „id”
-    * „nev”
-    * „ismertnev”
-    * „varos”
-    * „lat”
-    * „lon”
-    * „tavolsag” (_integer_): távolság méterben
-    * „misek”: az adott napi szentmisék listája
-        * „idopont” (_YYYY-MM-NN HH:ii:ss_): a szentmise időpontja
-        * „informacio” (_string_, opcionális): megjegyzés, nyelv, stílus, satöbbi., ha van
+* „templomok”: A közeli templomok listája. Mindegyik egy _templom_ adattömb, ahogy az egy-egy templom lekérésénél láttuk.
 
+## Templom keresése (v4+)
+Templomok között lehet keresni egy (akár összetett) keresőszó megadásával.
+
+Elérhető: http://miserend.hu/api/v4/search
+
+### Küldés:
+JSON formában kell átküldeni a következőket:
+* „q” (_string_, kötelező): a keresőkifejezés
+* „offset” (_integer_, opcionális): hanyadik választól mutassuk az eredményeket (lapozó használatához)
+* „limit” (_integer_, opcionális): az egyszerre megmutantandó válaszok száma, 0 < c < 101
+
+### Válasz:
+* „error”: **0**, ha nincs hiba. **1**, ha van valami hiba.
+* „templomok”: A megtalált templomok listája. Mindegyik egy _templom_ adattömb, ahogy az egy-egy templom lekérésénél láttuk.
 
 
 ## Új felhasználó regisztrálása (v4+)
