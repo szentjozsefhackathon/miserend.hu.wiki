@@ -3,5 +3,5 @@
     * A készülő Android változat forrása: https://github.com/Ripityom/Miserend-Android/tree/develop
 * iOS alkalmazás: https://itunes.apple.com/au/app/miserend/id967827488?mt=8
 * Új, Flutter alapú miserend alkalmazás alakuló forráskódja: https://github.com/bmaczak/Miserend-Flutter
-* API a mobilalkalmazásokhoz: [[API]]
+* API a mobilalkalmazásokhoz: [[[API]]](https://miserend.hu/apidocs)
     * Egyféle buta, de beépíthető miserend Widget: [[widget]]
